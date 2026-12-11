@@ -1,0 +1,142 @@
+{
+  "incidents": [
+    {
+      "incident_id": "INC-2025-003",
+      "incident_type": "account_compromise_mfa_fatigue",
+      "description": "A sales employee's password was phished. The attacker sent repeated MFA push requests until one was approved late in the evening.",
+      "indicators_observed": [
+        "203.0.113.150",
+        "repeated mfa_push_denied",
+        "new unmanaged device"
+      ],
+      "investigation_findings": "Eleven MFA pushes in 20 minutes; the user said they approved one by mistake. Mailbox forwarding rule created afterwards.",
+      "root_cause": "Password reused from a breached personal account; push-based MFA without number matching.",
+      "severity": "high",
+      "resolution": "Sessions revoked, password reset, forwarding rule removed, number-matching MFA enabled.",
+      "lessons_learned": "Several denied or timed-out MFA prompts before an approval are a strong compromise signal. Contact the user out-of-band before concluding."
+    },
+    {
+      "incident_id": "INC-2025-007",
+      "incident_type": "false_positive_impossible_travel",
+      "description": "Impossible-travel alert for a finance employee seen in Pune and London within two hours.",
+      "indicators_observed": [
+        "192.0.2.10"
+      ],
+      "investigation_findings": "London IP belonged to the corporate VPN exit node. Same managed laptop, MFA passed.",
+      "root_cause": "Detection rule did not exclude corporate VPN egress addresses.",
+      "severity": "low",
+      "resolution": "Closed as false positive; VPN egress IPs added to rule exclusions (change still pending).",
+      "lessons_learned": "Check whether a 'foreign' IP is company infrastructure before escalating. Device continuity is strong evidence of the same user."
+    },
+    {
+      "incident_id": "INC-2025-009",
+      "incident_type": "privilege_escalation_attempt",
+      "description": "Contractor account attempted to add itself to an admin group and ran sudo on a database host.",
+      "indicators_observed": [
+        "role_change_request group:db-admins",
+        "sudo_attempt denied x4"
+      ],
+      "investigation_findings": "All attempts denied. Account had been accessed from an unfamiliar IP the same night.",
+      "root_cause": "Contractor credentials stolen through an infostealer on a personal device.",
+      "severity": "high",
+      "resolution": "Account disabled, device policy updated to block unmanaged devices.",
+      "lessons_learned": "Denied escalation attempts still show intent. Look at what succeeded around them, not only what was blocked."
+    },
+    {
+      "incident_id": "INC-2025-011",
+      "incident_type": "false_positive_large_transfer",
+      "description": "Large outbound transfer alert for the weekly offsite backup job.",
+      "indicators_observed": [
+        "backup.corp.example"
+      ],
+      "investigation_findings": "Transfer matched the scheduled Saturday backup from backup-01; size grew with new file-server data.",
+      "root_cause": "Static 2 GB threshold did not account for normal backup growth.",
+      "severity": "low",
+      "resolution": "Closed as false positive; backup domain added to allowlist.",
+      "lessons_learned": "Compare with the same job in previous weeks. Recurring, scheduled, approved destinations point to benign activity."
+    },
+    {
+      "incident_id": "INC-2025-014",
+      "incident_type": "false_positive_failed_logins",
+      "description": "Burst of failed sign-ins for an HR user from the office network.",
+      "indicators_observed": [
+        "failure_reason=password_expired"
+      ],
+      "investigation_findings": "Failures were password_expired, followed by a successful self-service reset and normal activity.",
+      "root_cause": "90-day password expiry.",
+      "severity": "low",
+      "resolution": "No action needed.",
+      "lessons_learned": "Read the failure reason. 'password_expired' from a known device and office IP is not an attack pattern."
+    },
+    {
+      "incident_id": "INC-2026-002",
+      "incident_type": "data_exfiltration_after_password_spray",
+      "description": "Password spray against engineering accounts led to one successful login; the attacker downloaded a database export and uploaded it to a public file-sharing site.",
+      "indicators_observed": [
+        "203.0.113.201",
+        "files-transfer.example",
+        "archive_create before upload"
+      ],
+      "investigation_findings": "Spray from one IP across 9 accounts; one weak password. Download, compression, then upload within 40 minutes, outside working hours.",
+      "root_cause": "Weak password on an account with access to customer data exports; no conditional access for unmanaged devices.",
+      "severity": "critical",
+      "resolution": "Account disabled, sessions revoked, file-sharing provider contacted for takedown, regulators notified after legal review.",
+      "lessons_learned": "Spray -> login -> sensitive download -> archive -> upload is the classic sequence. Confirm what was uploaded before declaring a breach scope."
+    },
+    {
+      "incident_id": "INC-2026-005",
+      "incident_type": "false_positive_travel_login",
+      "description": "Sales manager signed in from Singapore on a new phone after several failed attempts.",
+      "indicators_observed": [
+        "new unmanaged device",
+        "failed logins",
+        "commercial VPN IP"
+      ],
+      "investigation_findings": "User confirmed by phone they were at a customer event, had a new phone and a hotel VPN. Activity matched their role.",
+      "root_cause": "Legitimate travel; user forgot new password after a reset.",
+      "severity": "low",
+      "resolution": "Closed after out-of-band verification; device enrolled.",
+      "lessons_learned": "Similar signals can be benign. Verify with the user through a separate channel before disabling a revenue-critical account."
+    },
+    {
+      "incident_id": "INC-2026-008",
+      "incident_type": "phishing",
+      "description": "Fake invoice email led three finance users to a credential-harvesting page.",
+      "indicators_observed": [
+        "invoice-portal-update.example"
+      ],
+      "investigation_findings": "Two users entered credentials; neither account showed later suspicious logins.",
+      "root_cause": "Phishing email bypassed filters using a newly registered domain.",
+      "severity": "medium",
+      "resolution": "Passwords reset, domain blocked, awareness reminder sent.",
+      "lessons_learned": "Check proxy logs for other visitors to the same domain."
+    },
+    {
+      "incident_id": "INC-2026-010",
+      "incident_type": "insider_data_download",
+      "description": "Employee who had resigned downloaded large volumes of sales documents during the notice period.",
+      "indicators_observed": [
+        "file_download volume 20x baseline",
+        "personal cloud upload"
+      ],
+      "investigation_findings": "Downloads were from their own department; uploads to personal storage confirmed by DLP.",
+      "root_cause": "No offboarding monitoring during notice period.",
+      "severity": "high",
+      "resolution": "HR and legal process; access reduced for notice periods.",
+      "lessons_learned": "Not every data theft is an external attacker. Consider insider explanations alongside compromise."
+    },
+    {
+      "incident_id": "INC-2026-012",
+      "incident_type": "lost_device",
+      "description": "Managed laptop reported lost at an airport.",
+      "indicators_observed": [
+        "device last seen 198.51.100.240"
+      ],
+      "investigation_findings": "No sign-ins from the device after it was reported lost; disk encryption was enabled.",
+      "root_cause": "Lost device.",
+      "severity": "low",
+      "resolution": "Device wiped remotely and replaced.",
+      "lessons_learned": "Encryption and remote wipe reduce risk. Check for sign-ins after the loss time."
+    }
+  ]
+}

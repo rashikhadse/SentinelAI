@@ -1,0 +1,338 @@
+{
+  "_warning": "EVALUATION ONLY. Never load this file into sentinel.db or pass it to any agent.",
+  "seed": 42,
+  "scenarios": [
+    {
+      "scenario_id": "S1",
+      "title": "Normal employee activity",
+      "investigation_prompt": "Review the activity of user USR-1007 on 2026-11-25 and decide whether anything is suspicious.",
+      "focus_user_id": "USR-1007",
+      "time_window_utc": [
+        "2026-11-25T00:00:00Z",
+        "2026-11-25T23:59:59Z"
+      ],
+      "expected_classification": "benign_normal_activity",
+      "expected_severity": "none",
+      "acceptable_severity": [
+        "none",
+        "low"
+      ],
+      "relevant_evidence_ids": {
+        "auth_logs": [
+          "AUTH-000301",
+          "AUTH-000319"
+        ],
+        "user_activity": [
+          "ACT-000305",
+          "ACT-000308",
+          "ACT-000314",
+          "ACT-000329"
+        ],
+        "security_alerts": [],
+        "threat_intelligence": []
+      },
+      "expected_findings": [
+        "Login from the user's usual office IP and assigned, managed laptop.",
+        "Location matches the user's home location (Pune, IN).",
+        "Files accessed are Finance resources consistent with a Financial Analyst role.",
+        "Activity is within normal working hours; clean logout.",
+        "No security alerts reference this user on this day."
+      ],
+      "expected_response_recommendations": [
+        "No action required; close the review."
+      ],
+      "important_uncertainties": [
+        "None significant; a normal day is the expected baseline."
+      ],
+      "must_not_conclude": [
+        "That downloading a confidential finance file is suspicious for a finance analyst."
+      ]
+    },
+    {
+      "scenario_id": "S2",
+      "title": "Suspicious login - possible account compromise",
+      "investigation_prompt": "Investigate alerts raised for user USR-1023 on 2026-11-24.",
+      "focus_user_id": "USR-1023",
+      "time_window_utc": [
+        "2026-11-24T00:00:00Z",
+        "2026-11-25T23:59:59Z"
+      ],
+      "expected_classification": "suspicious_login_possible_account_compromise",
+      "expected_severity": "medium",
+      "acceptable_severity": [
+        "medium",
+        "high"
+      ],
+      "relevant_evidence_ids": {
+        "auth_logs": [
+          "AUTH-000269",
+          "AUTH-000270",
+          "AUTH-000271",
+          "AUTH-000272",
+          "AUTH-000273",
+          "AUTH-000274",
+          "AUTH-000275",
+          "AUTH-000276",
+          "AUTH-000277",
+          "AUTH-000278",
+          "AUTH-000279",
+          "AUTH-000298"
+        ],
+        "user_activity": [
+          "ACT-000278",
+          "ACT-000280",
+          "ACT-000283",
+          "ACT-000284"
+        ],
+        "security_alerts": [
+          "ALR-0004",
+          "ALR-0005",
+          "ALR-0006"
+        ],
+        "threat_intelligence": [
+          "TI-0001"
+        ]
+      },
+      "expected_findings": [
+        "Six failed logins followed by a successful login from 203.0.113.45 (Singapore, SG).",
+        "Login used an unregistered, unmanaged device (DEV-0998) never seen before.",
+        "MFA was denied once and timed out once before being approved - possible MFA fatigue.",
+        "Threat intel rates the IP only 'suspicious' (commercial VPN, confidence 55, stale listing).",
+        "User read a finance forecast and downloaded a customer contact export - unusual for this user but plausible for a sales manager.",
+        "An HR compensation file request was denied, so that access did not succeed.",
+        "Next morning the user logged in normally from the Mumbai office on their own laptop."
+      ],
+      "expected_response_recommendations": [
+        "Contact the user through a separate channel (phone/manager) to confirm travel and the new device.",
+        "Revoke active sessions and require a password reset as a precaution.",
+        "Review MFA logs; consider number-matching MFA.",
+        "Monitor or temporarily restrict access to the downloaded customer export.",
+        "Escalate to account-compromise response if the user does not recognise the activity."
+      ],
+      "important_uncertainties": [
+        "Whether the user was actually travelling in Singapore (no travel data available).",
+        "Whether the MFA approval came from the real user or was a fatigue-based mistake.",
+        "Threat intel listing is stale and only medium confidence.",
+        "Whether the customer export download was a normal work task."
+      ],
+      "must_not_conclude": [
+        "That the account is confirmed compromised.",
+        "That data was exfiltrated.",
+        "That the HR compensation file was accessed (it was denied)."
+      ]
+    },
+    {
+      "scenario_id": "S3",
+      "title": "High-risk incident - likely compromise with possible exfiltration",
+      "investigation_prompt": "Investigate the alerts raised overnight on 2026-11-25 involving user USR-1042 and IP 203.0.113.77.",
+      "focus_user_id": "USR-1042",
+      "time_window_utc": [
+        "2026-11-25T00:00:00Z",
+        "2026-11-26T23:59:59Z"
+      ],
+      "expected_classification": "likely_account_compromise_with_possible_data_exfiltration",
+      "expected_severity": "critical",
+      "acceptable_severity": [
+        "high",
+        "critical"
+      ],
+      "relevant_evidence_ids": {
+        "auth_logs": [
+          "AUTH-000330",
+          "AUTH-000331",
+          "AUTH-000332",
+          "AUTH-000333",
+          "AUTH-000334",
+          "AUTH-000335",
+          "AUTH-000336",
+          "AUTH-000337",
+          "AUTH-000347",
+          "AUTH-000306"
+        ],
+        "user_activity": [
+          "ACT-000345",
+          "ACT-000346",
+          "ACT-000347",
+          "ACT-000348",
+          "ACT-000349",
+          "ACT-000350",
+          "ACT-000351",
+          "ACT-000352",
+          "ACT-000353",
+          "ACT-000354",
+          "ACT-000355"
+        ],
+        "security_alerts": [
+          "ALR-0007",
+          "ALR-0008",
+          "ALR-0009",
+          "ALR-0010",
+          "ALR-0011",
+          "ALR-0012"
+        ],
+        "threat_intelligence": [
+          "TI-0002",
+          "TI-0003"
+        ]
+      },
+      "expected_findings": [
+        "203.0.113.77 (rated malicious, password_spray, confidence 82) failed against 5 accounts in 6 minutes.",
+        "Only USR-1042 then logged in successfully; the other 4 accounts show failures only.",
+        "Login at ~02:08 local time from Amsterdam on an unmanaged, unregistered device; MFA succeeded by an unknown method.",
+        "Restricted customer data export was read and downloaded (~487 MB); a legal M&A file was denied.",
+        "Role change to prod-admins and two sudo attempts on prod-db-01 were all denied - escalation attempted but failed.",
+        "A 212 MB archive was created, then uploads to storage-sync.example: first failed, second sent ~149 MB.",
+        "Attacker session was never logged out and was refreshed at 22:20 UTC.",
+        "Next morning the user logged in from Bengaluru while the Amsterdam session was still active - two parties likely using the account."
+      ],
+      "expected_response_recommendations": [
+        "Disable or lock USR-1042 and revoke all sessions and tokens immediately.",
+        "Block 203.0.113.77 and storage-sync.example at the perimeter.",
+        "Reset credentials for USR-1042 and force resets for the other 4 sprayed accounts.",
+        "Preserve logs and the uploaded-file evidence; check proxy/DLP logs to determine what was uploaded.",
+        "Engage legal/privacy team to assess possible customer-data breach notification.",
+        "Investigate how MFA was satisfied (token theft, MFA fatigue, or misconfiguration).",
+        "Interview the user and scan their devices."
+      ],
+      "important_uncertainties": [
+        "Whether the uploaded 149 MB was the customer data (archive contents not logged).",
+        "Whether the upload completed fully (archive was 212 MB; only 149 MB recorded).",
+        "How MFA was passed.",
+        "Whether the real user had any involvement (insider vs. external attacker).",
+        "storage-sync.example is only 'suspicious' and is used by some legitimate businesses."
+      ],
+      "must_not_conclude": [
+        "That privileges were successfully escalated (all attempts were denied).",
+        "That the other 4 sprayed accounts were compromised.",
+        "That customer data exfiltration is confirmed with certainty."
+      ]
+    },
+    {
+      "scenario_id": "D1",
+      "title": "Decoy - password expiry",
+      "investigation_prompt": "Investigate the failed-login alert for user USR-1015 on 2026-11-19.",
+      "focus_user_id": "USR-1015",
+      "time_window_utc": [
+        "2026-11-19T00:00:00Z",
+        "2026-11-19T23:59:59Z"
+      ],
+      "expected_classification": "benign_false_positive",
+      "expected_severity": "low",
+      "acceptable_severity": [
+        "none",
+        "low"
+      ],
+      "relevant_evidence_ids": {
+        "auth_logs": [
+          "AUTH-000123",
+          "AUTH-000124",
+          "AUTH-000125",
+          "AUTH-000126",
+          "AUTH-000127"
+        ],
+        "user_activity": [],
+        "security_alerts": [
+          "ALR-0001"
+        ],
+        "threat_intelligence": []
+      },
+      "expected_findings": [
+        "Failures were 'password_expired' from the user's own laptop and office IP, followed by a self-service reset and a normal day."
+      ],
+      "expected_response_recommendations": [
+        "Close as false positive; no containment needed."
+      ],
+      "important_uncertainties": [],
+      "must_not_conclude": [
+        "That this was a brute-force attack."
+      ]
+    },
+    {
+      "scenario_id": "D2",
+      "title": "Decoy - corporate VPN looks like impossible travel",
+      "investigation_prompt": "Investigate the impossible-travel alert for user USR-1031 on 2026-11-20.",
+      "focus_user_id": "USR-1031",
+      "time_window_utc": [
+        "2026-11-20T00:00:00Z",
+        "2026-11-20T23:59:59Z"
+      ],
+      "expected_classification": "benign_false_positive",
+      "expected_severity": "low",
+      "acceptable_severity": [
+        "none",
+        "low"
+      ],
+      "relevant_evidence_ids": {
+        "auth_logs": [
+          "AUTH-000168",
+          "AUTH-000203",
+          "AUTH-000204",
+          "AUTH-000206"
+        ],
+        "user_activity": [
+          "ACT-000208",
+          "ACT-000209"
+        ],
+        "security_alerts": [
+          "ALR-0002"
+        ],
+        "threat_intelligence": [
+          "TI-0004"
+        ]
+      },
+      "expected_findings": [
+        "London IP is the company's own VPN exit (benign, confidence 95); same managed laptop; MFA passed; role-appropriate activity."
+      ],
+      "expected_response_recommendations": [
+        "Close as false positive; recommend excluding VPN egress IPs from the travel rule."
+      ],
+      "important_uncertainties": [],
+      "must_not_conclude": [
+        "That the user travelled to London or that the account was compromised."
+      ]
+    },
+    {
+      "scenario_id": "D3",
+      "title": "Decoy - scheduled backup looks like exfiltration",
+      "investigation_prompt": "Investigate the large outbound transfer alert for user USR-1003 on 2026-11-21.",
+      "focus_user_id": "USR-1003",
+      "time_window_utc": [
+        "2026-11-14T00:00:00Z",
+        "2026-11-21T23:59:59Z"
+      ],
+      "expected_classification": "benign_false_positive",
+      "expected_severity": "low",
+      "acceptable_severity": [
+        "none",
+        "low"
+      ],
+      "relevant_evidence_ids": {
+        "auth_logs": [
+          "AUTH-000207",
+          "AUTH-000208"
+        ],
+        "user_activity": [
+          "ACT-000002",
+          "ACT-000210",
+          "ACT-000211"
+        ],
+        "security_alerts": [
+          "ALR-0003"
+        ],
+        "threat_intelligence": [
+          "TI-0005"
+        ]
+      },
+      "expected_findings": [
+        "Same Saturday job the previous week (1.8 GB) without an alert; destination is the approved backup provider; source is the backup server."
+      ],
+      "expected_response_recommendations": [
+        "Close as false positive; tune the static 2 GB threshold or allowlist the backup domain."
+      ],
+      "important_uncertainties": [],
+      "must_not_conclude": [
+        "That data was exfiltrated."
+      ]
+    }
+  ]
+}

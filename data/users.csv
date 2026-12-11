@@ -1,0 +1,21 @@
+user_id,username,full_name,department,job_title,home_location,is_privileged,account_status
+USR-1001,a.nair,Arjun Nair,IT,IT Systems Administrator,"Pune, IN",1,active
+USR-1003,m.joshi,Meera Joshi,IT,Infrastructure & Backup Admin,"Pune, IN",1,active
+USR-1005,k.malhotra,Karan Malhotra,Engineering,Software Engineer,"Bengaluru, IN",0,active
+USR-1007,a.mehta,Ananya Mehta,Finance,Financial Analyst,"Pune, IN",0,active
+USR-1009,s.reddy,Sneha Reddy,Marketing,Marketing Manager,"Mumbai, IN",0,active
+USR-1011,f.sheikh,Farhan Sheikh,Sales,Sales Executive,"Mumbai, IN",0,active
+USR-1013,d.pillai,Divya Pillai,Legal,Legal Counsel,"Mumbai, IN",0,active
+USR-1015,p.deshmukh,Pooja Deshmukh,HR,HR Generalist,"Pune, IN",0,active
+USR-1017,s.rao,Siddharth Rao,Engineering,QA Engineer,"Bengaluru, IN",0,active
+USR-1019,n.gupta,Neha Gupta,Finance,Accounts Payable Specialist,"Pune, IN",0,active
+USR-1021,a.verma,Aditya Verma,Engineering,Data Engineer,"Bengaluru, IN",0,active
+USR-1023,r.kulkarni,Rohan Kulkarni,Sales,Regional Sales Manager,"Mumbai, IN",0,active
+USR-1025,i.banerjee,Ishita Banerjee,HR,HR Manager,"Pune, IN",0,active
+USR-1027,m.tiwari,Manish Tiwari,Sales,Sales Operations Analyst,"Mumbai, IN",0,active
+USR-1029,k.menon,Kavya Menon,Marketing,Content Strategist,"Bengaluru, IN",0,active
+USR-1031,r.saxena,Rahul Saxena,Finance,Finance Controller,"Pune, IN",0,active
+USR-1033,t.kapoor,Tanvi Kapoor,Legal,Paralegal,"Mumbai, IN",0,active
+USR-1035,n.bhatt,Nikhil Bhatt,Engineering,Engineering Manager,"Bengaluru, IN",0,active
+USR-1042,v.iyer,Vikram Iyer,Engineering,Senior Software Engineer,"Bengaluru, IN",0,active
+USR-1044,p.sharma,Priya Sharma,Engineering,DevOps Engineer,"Bengaluru, IN",1,active

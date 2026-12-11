@@ -1,0 +1,7 @@
+google-genai
+python-dotenv
+chromadb
+sentence-transformers
+langgraph
+mcp>=2
+streamlit
